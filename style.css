@@ -1,0 +1,59 @@
+/* Centrar el carrusel en la pantalla y asegurar que no haya scroll general */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%; /* Asegura que el body ocupe el 100% de la altura de la ventana */
+  overflow: hidden; /* Evita el scroll global */
+  display: flex; /* Para centrar el carrusel en la página */
+  justify-content: center;
+  align-items: center;
+  background-image: url('./kindpng.png'); /* Fondo para ver si hay espacios */
+background-position: center;
+background-repeat: no-repeat;
+background-color: #f0f0f0;
+background-size: cover;
+}
+
+/* Contenedor principal del carrusel */
+#carouselExample {
+  /* Ocupa el 100% del ancho del padre (body en este caso) */
+  width: auto; 
+  /* La altura se ajustará automáticamente a su contenido */
+  height: 100vh; 
+  /* IMPORTANTE: Aseguramos que la altura del carrusel no exceda el 90% de la altura de la ventana */
+  max-height: 80vh; /* Ajusta este valor (ej. 80vh, 95vh) si aún hay scroll o si la imagen es demasiado pequeña */
+  overflow: hidden; /* Oculta cualquier cosa que se desborde del carrusel */
+ 
+}
+
+/* Contenedores internos del carrusel */
+.carousel-inner {
+  width: 100%;
+  height: 100%; /* Ocupa el 100% de la altura de #carouselExample */
+}
+
+.carousel-item {
+  width: 100%;
+  height: 100%; /* Ocupa el 100% de la altura de .carousel-inner */
+  display: flex; /* Para centrar la imagen */
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center; /* Centra verticalmente */
+}
+
+/* Estilos de la imagen */
+.carousel-item img {
+  /* Establece el ancho al 100% de su contenedor */
+  width: 100%; 
+  /* Asegura que la altura se ajuste automáticamente manteniendo las proporciones */
+  /*height: 50%; 
+  /* La clave: la imagen se ajustará para que quepa completamente dentro del contenedor
+     sin ser recortada, pero siempre manteniendo sus proporciones.
+     Si la imagen es más alta que el contenedor, se reducirá para caber.
+     Si es más ancha, se reducirá para caber.
+     Si el contenedor es más alto o más ancho que la imagen, se añadirán espacios.
+  */
+  object-fit: contain; 
+  /* Asegura que la imagen no exceda la altura del carrusel-item */
+  max-height: 100%; 
+} 
